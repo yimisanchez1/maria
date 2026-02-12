@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Un correo para ti 💖</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:"Poppins", sans-serif;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#fff0f6,#ffd9e8);
+}
+
+/* PANTALLAS */
+.screen{
+  display:none;
+  text-align:center;
+  width:100%;
+  height:100%;
+  padding:16px;
+}
+
+.active{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  animation:fadeIn 1s ease;
+}
+
+h2{
+  margin-bottom:20px;
+  color:#444;
+}
+
+/* IMÁGENES */
+.main-img{
+  width:220px;
+  max-width:80%;
+  cursor:pointer;
+  transition:transform .4s ease;
+  filter:drop-shadow(0 15px 25px rgba(0,0,0,.15));
+}
+
+.main-img:hover{
+  transform:scale(1.08);
+}
+
+/* CONTENEDOR CARTA */
+.card-wrapper{
+  max-width:760px;
+  width:100%;
+  max-height:85vh; /* CLAVE */
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+}
+
+/* CARTA */
+.card{
+  background:repeating-linear-gradient(
+    white,
+    white 30px,
+    #f1f1f1 31px
+  );
+  padding:26px 24px;
+  border-radius:18px;
+  box-shadow:0 25px 40px rgba(0,0,0,.2);
+  text-align:left;
+  overflow-y:auto; /* scroll interno */
+  animation:breathing 6s ease-in-out infinite;
+}
+
+/* scrollbar elegante */
+.card::-webkit-scrollbar{
+  width:6px;
+}
+.card::-webkit-scrollbar-thumb{
+  background:#ffb3c6;
+  border-radius:10px;
+}
+
+/* FOTO */
+.card img{
+  width:80px;
+  border-radius:50%;
+  float:right;
+  margin-left:12px;
+  box-shadow:0 8px 15px rgba(0,0,0,.25);
+}
+
+.card h3{
+  font-family:'Dancing Script', cursive;
+  font-size:1.9em;
+  margin-bottom:16px;
+}
+
+.card p{
+  font-family:'Dancing Script', cursive;
+  font-size:1.2em;
+  line-height:1.7;
+  margin:10px 0;
+}
+
+/* BOTÓN */
+.return-btn{
+  margin-top:14px;
+  padding:10px 26px;
+  border:none;
+  border-radius:30px;
+  background:#ff4f81;
+  color:white;
+  font-size:0.95em;
+  cursor:pointer;
+  box-shadow:0 10px 20px rgba(255,79,129,.4);
+}
+
+/* CORAZONES */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  color:rgba(255,79,129,.6);
+  animation:floatUp linear infinite;
+}
+
+/* PÉTALOS */
+.petal{
+  position:absolute;
+  top:-20px;
+  width:14px;
+  height:14px;
+  background:pink;
+  border-radius:50% 50% 50% 0;
+  transform:rotate(45deg);
+  opacity:.6;
+  animation:fall linear infinite;
+}
+
+/* ANIMACIONES */
+@keyframes fadeIn{
+  from{opacity:0; transform:scale(.95);}
+  to{opacity:1; transform:scale(1);}
+}
+
+@keyframes floatUp{
+  from{transform:translateY(0);}
+  to{transform:translateY(-110vh);}
+}
+
+@keyframes fall{
+  from{transform:translateY(0) rotate(0);}
+  to{transform:translateY(110vh) rotate(360deg);}
+}
+
+@keyframes breathing{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.01);}
+}
+
+/* MOBILE */
+@media(max-width:600px){
+  .card{
+    padding:22px 18px;
+  }
+  .card p{
+    font-size:1.15em;
+    line-height:1.75;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MÚSICA -->
+<audio id="music" loop>
+    <source src="Musc. te voy amar.mp4" type="audio/mpeg">
+</audio>
+
+<!-- PANTALLA 1 -->
+<div class="screen active" id="screen1">
+  <h2>Hola… te llegó un correo MARI💌</h2>
+  <img src="img.carta.jpg" class="main-img" onclick="nextScreen(2)">
+</div>
+
+<!-- PANTALLA 2 -->
+<div class="screen" id="screen2">
+  <h2>Es para ti…</h2>
+  <img src="img.oso.jpg" class="main-img" onclick="nextScreen(3)">
+</div>
+
+<!-- PANTALLA 3 -->
+<div class="screen" id="screen3">
+  <h2>Ábrelo despacio 💕</h2>
+  <img src="img.rosa.png" class="main-img" onclick="nextScreen(4)">
+</div>
+
+<!-- PANTALLA 4 -->
+<div class="screen" id="screen4">
+  <h2>Esto viene del corazón…</h2>
+  <img src="img.rosa2.png" class="main-img" onclick="nextScreen(5)">
+</div>
+
+<!-- PANTALLA 5 -->
+<div class="screen" id="screen5">
+  <div class="card-wrapper">
+
+    <div class="card">
+      <img src="OSO.jpeg" alt="Foto de NAYE">
+
+      <h3>Querida MARIA 💖 </h3>
+
+      <p>Si el amor tuviera forma, tendría tu sonrisa al llegar, esa que sin saberlo me ordena el corazón y me hace sentir que todo está bien en el mundo.</p>
+
+      <p>No te pienso como un instante, te pienso como un camino. Como ese lugar seguro al que quiero volver siempre.</p>
+
+      <p>Me enamoras en silencio cuando hablas sin palabras, cuando miras y entiendo que no hace falta nada más.</p>
+
+      <p>No vengo a robarte tiempo, vengo a construir contigo. A cuidar lo que sientes, a quererte cuando otros se van.</p>
+
+      <p>No te prometo un “para siempre” vacío, te prometo un hoy perfecto lleno de detalles, de risas, de complicidad y de amor, cada día con hechos, no con miedo.</p>
+
+      <p>Y si amar es atreverse, yo ya lo hice:</p>
+
+      <p>Abrí mi corazón y te dejé entrar.</p>
+
+      <p>Con mucho cariño, mi niña hermosa MARIA  💌</p>
+
+                <p>.....con mucho cariño VILCHEZ 💖🫶</p>
+    </div>
+
+    <button class="return-btn" onclick="nextScreen(1)">🔙 Volver</button>
+  </div>
+</div>
+
+<script>
+let effectsStarted=false;
+
+function nextScreen(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen'+n).classList.add('active');
+
+  if(n===5 && !effectsStarted){
+    effectsStarted=true;
+    document.getElementById('music').play();
+    startHearts();
+    startPetals();
+  }
+}
+
+/* CORAZONES */
+function startHearts(){
+  setInterval(()=>{
+    const h=document.createElement('div');
+    h.className='heart';
+    h.innerHTML='💖';
+    h.style.left=Math.random()*100+'vw';
+    h.style.fontSize=14+Math.random()*18+'px';
+    h.style.animationDuration=5+Math.random()*4+'s';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),9000);
+  },700);
+}
+
+/* PÉTALOS */
+function startPetals(){
+  setInterval(()=>{
+    const p=document.createElement('div');
+    p.className='petal';
+    p.style.left=Math.random()*100+'vw';
+    p.style.animationDuration=7+Math.random()*5+'s';
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),12000);
+  },900);
+}
+</script>
+
+</body>
+</html>
+
+
